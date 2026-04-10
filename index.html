@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regina JS</title>
+<script src="./regina.js" type="text/javascript"></script>
+<script src="./regina-data-d1.js" type="text/javascript"></script>
+<script src="./regina-data-d2.js" type="text/javascript"></script>
+<script src="./regina-data-d3.js" type="text/javascript"></script>
+<script src="./regina-data-d4.js" type="text/javascript"></script>
+</head>
+<body>
+<h1>Regina JS</h1>
+<h4>Pustaka sederhana perihal nama-nama desa di Indonesia.</h4>
+<p>Sebenarnya bukan hanya menyangkut desa (D4), tetapi juga kecamatan (D3), kabupaten/kota (D2), dan provinsi (D1).</p>
+<ul>
+  <li>
+    <code>regina.js</code> - Pustaka utama Regina JS, hanya 116 baris
+  </li>
+  <li>
+    <code>regina-data-d1.js</code> - Data 38 provinsi (nama, kode ISO, ibukota)
+  </li>
+  <li>
+    <code>regina-data-d2.js</code> - Data 514 kota/kabupatan (nama, ibukota, tipe)
+  </li>
+  <li>
+    <code>regina-data-d3.js</code> - Data 7277 kecamatan (nama)
+  </li>
+  <li>
+    <code>regina-data-d4.js</code> - Data 83759 desa (nama, tipe)
+  </li>
+</ul>
+<!-- <h3>Hanya 4 fungsi</h3>
+<h4><code>addData()</code></h4>
+<h4><code>d1()</code></h4>
+<h4><code>d2()</code></h4>
+<h4><code>d3()</code></h4>
+<h4><code>d4()</code></h4> -->
+<h3>Contoh</h3>
+<p>Menghasilkan seluruh nama desa di sebuah provinsi.</p>
+<select>
+  <option selected disabled>Pilih provinsi</option>
+</select>
+<ul id="output"></ul>
+<script>
+window.addEventListener("load", () => {
+  const d1 = regina.d1();
+  const select = document.querySelector("select");
+  const output = document.querySelector("#output");
+
+  function createElement(html) {
+    const template = document.createElement("template");
+    template.innerHTML = html.trim();
+    return template.content.firstElementChild;
+  }
+
+  select.addEventListener("change", (e) => {
+    output.innerHTML = "";
+    const v = e.target.value;
+    const d4 = regina.d4(v);
+    d4.forEach(d => {
+      const h = `<li>${d.nama}</li>`;
+      const elm = createElement(h);
+      output.appendChild(elm);
+    })
+  })
+
+  for (let i=0; i<d1.length; i++) {
+    const h = `<option value="${d1[i].id}">${d1[i].nama}</option>`;
+    const elm = createElement(h);
+    select.appendChild(elm);
+  }
+})
+</script>
+</body>
+</html>
